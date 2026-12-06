@@ -10,8 +10,6 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 
-import java.util.Arrays;
-
 public class App {
     public static void main(String[] args) {
 
@@ -44,21 +42,6 @@ public class App {
         //Поиск товара, которого нет в корзине
         System.out.println("\nПоиск товара, которого нет в корзине:");
         System.out.println(productBasket.searchProductInBasket("Пиво"));
-
-        //Очистка корзины
-//        productBasket.makeBasketEmpty();
-
-        //Печать содержимого пустой корзины
-//        System.out.println("\nПечать содержимого пустой корзины:");
-//        productBasket.printBasketContents();
-
-        //Получение стоимости пустой корзины
-//        System.out.println("\nПолучение стоимости пустой корзины:");
-//        System.out.println("Итого: " + productBasket.calculateBasketPrice());
-
-        //Поиск товара по имени в пустой корзине
-//        System.out.println("\nПоиск товара по имени в пустой корзине:");
-//        System.out.println(productBasket.searchProductInBasket("Хлеб"));
 
         //Создание массива элементов для поиска
         SearchEngine itemsArray = new SearchEngine();
