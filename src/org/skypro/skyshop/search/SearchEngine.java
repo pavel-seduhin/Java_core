@@ -2,13 +2,9 @@ package org.skypro.skyshop.search;
 
 import org.skypro.skyshop.exception.BestResultNotFound;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class SearchEngine {
-
 
     private List<Searchable> searchable = new LinkedList<>();
 
@@ -16,20 +12,19 @@ public class SearchEngine {
         searchable.add(item);
     }
 
-    public List<Searchable> foundedItems = new ArrayList<>();
+    public Map<String, String> foundedItems = new TreeMap<>();
+
 
     public void search(String searchTerm) {
         Iterator<Searchable> iterator = searchable.iterator();
         while (iterator.hasNext()){
             Searchable item = iterator.next();
-            if (item.getSearchTerm().contains(searchTerm)) {
-                foundedItems.add(item);
-            }
+            if (item.getSearchTerm().contains(searchTerm)) { foundedItems.put(item.getName(), item.getSearchTerm()); }
         }
     }
 
-    public void printSearchResult(List<Searchable> foundedItems) {
-        for (Searchable result : foundedItems) {
+    public void printSearchResult(Map<String, String> foundedItems) {
+        for (Map.Entry<String, String> result : foundedItems.entrySet()) {
             System.out.println(result);
         }
     }
@@ -59,5 +54,17 @@ public class SearchEngine {
             throw new BestResultNotFound("Поиск не принёс результата");
         }
         return bestResult;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        SearchEngine that = (SearchEngine) o;
+        return Objects.equals(foundedItems, that.foundedItems);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(foundedItems);
     }
 }
