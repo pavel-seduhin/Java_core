@@ -18,9 +18,7 @@ public class Article implements Searchable {
     }
 
     @Override
-    public String getSearchTerm() {
-        return (this.articleName + "" + this.articleText);
-    }
+    public String getSearchTerm() {return (this.articleName + " " + this.articleText); }
 
     @Override
     public String getName() {
