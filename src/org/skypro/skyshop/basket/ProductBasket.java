@@ -78,7 +78,7 @@ public class ProductBasket {
             System.out.println("Список удалённых продуктов пуст");
         } else {
             for (Map.Entry<String, List<Product>> product: removedProducts.entrySet()) {
-                System.out.println(product);
+                System.out.println(product.getValue());
             }
         }
     }

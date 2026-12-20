@@ -2,6 +2,8 @@ package org.skypro.skyshop.article;
 
 import org.skypro.skyshop.search.Searchable;
 
+import java.util.Objects;
+
 public class Article implements Searchable {
 
     private final String articleName;
@@ -14,7 +16,7 @@ public class Article implements Searchable {
 
     @Override
     public String toString() {
-        return getName() + "\n" + articleText;
+        return getName() + ": " +  this.articleText;
     }
 
     @Override
@@ -31,6 +33,18 @@ public class Article implements Searchable {
 
     @Override
     public void getStringRepresentation() {
-        System.out.println(getName() + " - " + getType());
+        System.out.println(getName() + " " + this.articleText);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Article article = (Article) o;
+        return Objects.equals(articleName, article.articleName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(articleName);
     }
 }

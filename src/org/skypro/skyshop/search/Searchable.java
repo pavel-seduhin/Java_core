@@ -6,6 +6,8 @@ public interface Searchable {
     String getType();
     String getName();
 
+    String toString();
+
     default void getStringRepresentation() {
         System.out.println(getName() + "-" + getType());
     }
