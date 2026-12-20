@@ -5,26 +5,23 @@ import java.util.*;
 
 public class SearchEngine {
 
-    private List<Searchable> searchable = new LinkedList<>();
+    private Set<Searchable> searchable = new HashSet<>();
 
     public void add(Searchable item) {
         searchable.add(item);
     }
 
-    public Map<String, String> foundedItems = new TreeMap<>();
 
+    public Set<Searchable> foundedItems = new TreeSet<>(new SearchableComparator()) ;
 
-    public void search(String searchTerm) {
-        Iterator<Searchable> iterator = searchable.iterator();
-        while (iterator.hasNext()){
-            Searchable item = iterator.next();
-            if (item.getSearchTerm().contains(searchTerm)) { foundedItems.put(item.getName(), item.getSearchTerm()); }
-        }
+    public void search(String searchPhrase) {
+        for (Searchable item : searchable)
+            if (item.getSearchTerm().contains(searchPhrase)) { foundedItems.add(item); }
     }
 
-    public void printSearchResult(Map<String, String> foundedItems) {
-        for (Map.Entry<String, String> result : foundedItems.entrySet()) {
-            System.out.println(result);
+    public void printSearchResult(Set<Searchable> foundedItems) {
+        for (Searchable result : foundedItems) {
+                System.out.println(result);
         }
     }
 
@@ -47,8 +44,8 @@ public class SearchEngine {
                 maxQty = qty;
                 bestResult = item;
             }
+        }
 
-            }
         if (bestResult == null) {
             throw new BestResultNotFound("Поиск не принёс результата");
         }
