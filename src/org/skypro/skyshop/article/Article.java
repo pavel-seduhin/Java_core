@@ -33,7 +33,7 @@ public class Article implements Searchable {
 
     @Override
     public void getStringRepresentation() {
-        System.out.println(getName() + " " + this.articleText);
+        System.out.println((getName() + " " + articleText));
     }
 
     @Override

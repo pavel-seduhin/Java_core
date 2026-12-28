@@ -12,38 +12,26 @@ public class ProductBasket {
     }
 
     public int calculateBasketPrice() {
-        int basketPrice = 0;
-        for (List<Product> productList : productBasket.values()){
-            Iterator<Product> iterator = productList.iterator();
-            while (iterator.hasNext()) {
-                Product item = iterator.next();
-                basketPrice += item.getProductPrice();
-            }
-        }
-        return basketPrice;
+        return productBasket.values().stream().flatMap(Collection::stream)
+                .mapToInt(Product::getProductPrice)
+                .sum();
     }
 
     private boolean isBasketEmpty() { return productBasket.isEmpty(); }
 
+    private int getSpecialCount() {
+        return (int)productBasket.values().stream().flatMap(Collection::stream)
+                .filter(Product::isSpecial).count();
+    }
+
     public void printBasketContents() {
-        int specialProducts = 0;
         if (isBasketEmpty()) {
             System.out.println("В корзине пусто");
         } else {
-            for (List<Product> productList : productBasket.values()) {
-                for (Product product : productList) {
-                    if (product == null) {
-                        break;
-                    }
-                    if (product.isSpecial()) {
-                        specialProducts++;
-                    }
-                    System.out.println(product);
-                }
-
-            }
+            productBasket.values().stream().flatMap(Collection::stream)
+                    .forEach(System.out::println);
             System.out.println("Итого: " + calculateBasketPrice());
-            System.out.println("Специальных товаров: " + specialProducts);
+            System.out.println("Специальных товаров: " + getSpecialCount());
         }
     }
 

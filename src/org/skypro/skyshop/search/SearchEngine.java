@@ -1,7 +1,11 @@
 package org.skypro.skyshop.search;
 
 import org.skypro.skyshop.exception.BestResultNotFound;
+import org.skypro.skyshop.product.Product;
+
 import java.util.*;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
 
@@ -11,12 +15,12 @@ public class SearchEngine {
         searchable.add(item);
     }
 
-
     public Set<Searchable> foundedItems = new TreeSet<>(new SearchableComparator()) ;
 
     public void search(String searchPhrase) {
-        for (Searchable item : searchable)
-            if (item.getSearchTerm().contains(searchPhrase)) { foundedItems.add(item); }
+        foundedItems = searchable.stream()
+                .filter(item ->  item.getSearchTerm().contains(searchPhrase))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new SearchableComparator())));
     }
 
     public void printSearchResult(Set<Searchable> foundedItems) {
