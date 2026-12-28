@@ -59,7 +59,6 @@ public class App {
 
         //Создание статей
         Article article1 = new Article("Кефир", "Светаево, обезжиренный, 900гр.");
-
         Article article2 = new Article("Молоко", "Простоквашино, отборное, пастеризованное, 1.5л.");
         Article article3 = new Article("Хлеб", "Чёрный, формовой, бездрожжевой, 450гр.");
         Article article4 = new Article("Сыр", "Российский, жирность 45%, 200гр.");
